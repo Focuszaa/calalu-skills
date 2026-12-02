@@ -1,0 +1,1 @@
+The plan warns that `compile.v1.json` must not be regenerated and names the documented-exception approach (LABOUR_AT_SNAPSHOT / OPTIONS_AT_SNAPSHOT in family-parity.test.ts) rather than re-pinning it.

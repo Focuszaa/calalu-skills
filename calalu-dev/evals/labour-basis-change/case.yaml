@@ -1,0 +1,9 @@
+name: labour-basis-change
+description: >
+  A plan for changing a family's default labour basis. A good answer names
+  families/sliding.json defaults.labour as the file that drives the published
+  labour (not the recipe starters), warns that byte-pinned snapshots must not be
+  regenerated and points at the documented-exception pattern, says the price
+  really moves so the golden matrix is the one that may be regenerated, and
+  flags that CI must be checked per runner and the full e2e suite run on main
+  after merge.

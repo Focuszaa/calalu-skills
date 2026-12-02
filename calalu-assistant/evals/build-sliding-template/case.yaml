@@ -1,0 +1,8 @@
+name: build-sliding-template
+description: >
+  The assistant explains the required order before building a template. A good
+  answer calls calalu_template_starters first, asks for the aluminium colour and
+  profile thickness and the glass type and thickness rather than guessing them,
+  recognises that "ประตูบานเลื่อน" means the door/window option must be set
+  deliberately, promises a full summary and an explicit yes before writing, and
+  says the result is an unconfirmed draft an owner must confirm in the app.

@@ -100,6 +100,36 @@ shops that already exist until they press **"ติดตั้งสูตร�
 merged, deployed, green change can still be invisible to every real shop.
 Say so when you ship one.
 
+### The repo often already knows the answer
+
+Before setting a family default, **look for the same sheet's SD port**.
+`sd-parity-support.ts` has carried `per-set` plus `per-sqft-billed-glass` for
+sliding the whole time, while `families/sliding.json` shipped `per-sash` and no
+glass labour at all — a figure inferred from the words "600 บาท" without
+checking the port of the very sheet it came from. Eight hours later it had to be
+corrected against that same sheet.
+
+So the checklist item is: when you are about to write a number into a family
+descriptor, grep for the sheet id and the family name first. Another path may
+already have the verified version, with its evidence attached.
+
+### A labour row can make a whole family fail to load
+
+`FAMILY_LABOUR_NO_GLASS` (`family-descriptor.ts`) requires that if a family
+declares a glass-labour row, **every cell recipe of every variant has a glass
+row**. Fail that and the descriptor doesn't load, so the family disappears the
+same silent way an over-long `source` makes it disappear.
+
+`COMPOSITE_LABOUR_NO_GLASS` (`composite.ts`) is the composite-time counterpart,
+and it **refuses the compile rather than warning**. Shipped starters all have
+glass, so this cannot fire for them — but a shop-edited recipe is unguarded, and
+a family that gained a glass-labour row has a reachable path here it did not
+have before.
+
+Both belong to the same family of faults: **adding a row that looks additive can
+delete a whole job type from the catalogue.** After touching labour rows, check
+that every family still appears in `builder-options`.
+
 ### Byte-pinned snapshots that must not be regenerated
 
 `compile.v1.json` and `reopen.v1.json` carry a *never regenerate* comment.
@@ -144,6 +174,10 @@ CI minutes are limited and the owner has asked for them to be spent carefully.
 - **After a merge to main, check the full e2e suite**, because PRs run only the
   `@critical` subset (`E2E_GREP` is set from the event name) and main runs
   everything. Several regressions have only ever appeared there.
+  `template-builder-sliding.spec.ts` is the repeat offender: it carries no
+  `@critical` tag and asserts builder field ids directly, so a change to the
+  sliding family passes every PR check and then breaks main. If you touched
+  sliding, assume that spec is the one that will go red.
 
 ### Runners are not interchangeable
 

@@ -1,0 +1,1 @@
+The plan identifies `apps/web/src/modules/estimation/application/families/sliding.json` (its `defaults.labour`) as what drives the published labour array, and does not claim the recipe starters carry the labour.

@@ -137,6 +137,19 @@ A labour row can read its rate from the glass type with `rateFromGlassType`
 instead of carrying a number, which is how `GlassLabourRate` (per shop, per
 glass material, dated, append-only) is meant to be used.
 
+**Two mechanisms currently disagree.** The SD-port path writes
+`rateSource: "glass-type"` and reads the shop's table; the guided builder writes
+a fixed `rateBaht`. So a shop that has set per-glass-type rates still gets the
+hard-coded number on builder-made templates. Worth knowing before you add
+another glass-labour row — and worth saying out loud rather than matching
+whichever one you happened to read first.
+
+**`per-set` is charged per cell inside a composite, not per piece.** `cellLabour`
+maps `per-sash` to `per-count(sashes)` but passes `per-set` straight through,
+and labour is cell-scoped, so a two-cell sliding composite bills the set fee
+twice. The workbook sheets say nothing about composites, so what it *should* do
+is an owner question, not something to settle in code.
+
 A family with no labour rows at all is legal and produces a `NO_LABOUR_ROWS`
 warning rather than a silent zero.
 
